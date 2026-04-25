@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Pricing Tool</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #111; color: white; }
+    input, button { margin: 8px 0; padding: 10px; width: 100%; }
+    button { background: #00ff88; border: none; }
+  </style>
+</head>
+<body>
+
+<h2>💰 Smart Reseller Pricing Tool</h2>
+
+<input id="cost" placeholder="Product Cost">
+<input id="shipping" placeholder="Shipping Cost">
+<input id="fees" placeholder="Platform Fee (%)">
+<input id="margin" placeholder="Target Margin (%)">
+<input id="qty" placeholder="Quantity">
+<input id="competitor" placeholder="Competitor Price">
+
+<button onclick="calculate()">Calculate</button>
+
+<h3 id="result"></h3>
+
+<script>
+function calculate() {
+  let cost = parseFloat(document.getElementById("cost").value);
+  let shipping = parseFloat(document.getElementById("shipping").value);
+  let fees = parseFloat(document.getElementById("fees").value);
+  let margin = parseFloat(document.getElementById("margin").value);
+  let qty = parseInt(document.getElementById("qty").value);
+  let competitor = parseFloat(document.getElementById("competitor").value);
+
+  let breakEven = (cost + shipping) / (1 - fees/100);
+  let suggested = breakEven / (1 - margin/100);
+
+  let feesAmt = suggested * (fees/100);
+  let profitPer = suggested - (cost + shipping + feesAmt);
+  let total = profitPer * qty;
+  let actualMargin = (profitPer / suggested) * 100;
+
+  let result = `
+  Break-even: ${breakEven.toFixed(2)} <br>
+  Suggested Price: ${suggested.toFixed(2)} <br>
+  Profit per unit: ${profitPer.toFixed(2)} <br>
+  Total profit: ${total.toFixed(2)} <br>
+  Margin: ${actualMargin.toFixed(2)}% <br>
+  `;
+
+  if (suggested > competitor) {
+    result += "❌ Overpriced<br>";
+  } else {
+    result += "✅ Competitive<br>";
+  }
+
+  document.getElementById("result").innerHTML = result;
+}
+</script>
+
+</body>
+</html>
